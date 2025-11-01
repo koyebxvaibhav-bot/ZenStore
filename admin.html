@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin - Kalr Store</title><link rel="stylesheet" href="assets/css/style.css"/></head><body>
+<div id="particles-js"></div>
+<header><h1>Admin Panel</h1></header>
+<main class="container">
+  <div class="admin-note">Enter admin phone number to unlock the dashboard (placeholder login).</div>
+  <div style="max-width:420px;margin:10px auto">
+    <input id="adminPhone" placeholder="Enter phone number" />
+    <button id="adminLogin" class="btn">Login</button>
+  </div>
+  <div id="adminArea" style="display:none;margin-top:18px">
+    <h3>Dashboard</h3>
+    <div class="small">Placeholder admin (no server). You can view orders, manage stock, and add Zen codes locally.</div>
+    <div style="margin-top:12px">
+      <button id="downloadOrders" class="export-btn">Export Orders (CSV)</button>
+      <button id="clearOrders" class="btn" style="background:#b00">Clear Orders</button>
+    </div>
+    <div style="margin-top:12px">
+      <h4>Stock</h4>
+      <div>Alt Roblox Accounts stock: <strong id="stockCount">50</strong></div>
+      <div style="margin-top:8px"><input id="stockAdjust" placeholder="New stock (number)"/><button id="setStock" class="btn">Set Stock</button></div>
+    </div>
+    <div style="margin-top:12px">
+      <h4>Zen Codes</h4>
+      <div id="codesList"></div>
+      <div style="margin-top:8px"><input id="newCode" placeholder="Code e.g. ZEN3"/><input id="newVal" placeholder="Value (number)"/><button id="addCode" class="btn">Add Code</button></div>
+    </div>
+  </div>
+</main>
+<footer>Made by Kalr</footer>
+<script src="assets/js/admin.js"></script>
+</body></html>

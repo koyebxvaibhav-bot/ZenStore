@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Update Countdown</title>
+<link rel="stylesheet" href="assets/css/style.css"/></head><body>
+<div id="particles-js"></div>
+<header><h1>Next Update Countdown</h1></header>
+<main class="container" style="text-align:center;padding-top:60px;padding-bottom:60px">
+  <h2 id="countTitle">Next update in</h2>
+  <div id="countdown" style="font-size:2rem;margin-top:12px">Loading...</div>
+</main>
+<footer>Made by Kalr</footer>
+<script>
+(function(){
+  // 7 day countdown stored in localStorage (same logic as before)
+  let target = localStorage.getItem('nextUpdateDate');
+  if(!target || new Date(target) < new Date()){
+    let d = new Date(); d.setDate(d.getDate()+7); localStorage.setItem('nextUpdateDate', d);
+    target = localStorage.getItem('nextUpdateDate');
+  }
+  function tick(){
+    const now = Date.now(), dist = new Date(target).getTime() - now;
+    if(dist <= 0){ document.getElementById('countdown').textContent = 'Update soon!'; localStorage.removeItem('nextUpdateDate'); return; }
+    const days = Math.floor(dist/(1000*60*60*24));
+    const hours = Math.floor((dist%(1000*60*60*24))/(1000*60*60));
+    const mins = Math.floor((dist%(1000*60*60))/(1000*60));
+    const secs = Math.floor((dist%(1000*60))/1000);
+    document.getElementById('countdown').textContent = days+'d '+hours+'h '+mins+'m '+secs+'s';
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body></html>

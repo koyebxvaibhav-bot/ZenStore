@@ -1,0 +1,4 @@
+Username: alt_user_001
+Password: examplepass123
+---
+Replace this file with your real alt account list or delivery method.

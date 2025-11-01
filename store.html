@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Store - Kalr</title>
+<link rel="stylesheet" href="assets/css/style.css"/></head><body>
+<div id="particles-js"></div>
+<header><h1>⚡ Kalr's Store</h1><nav><a href="index.html">Home</a> · <a href="store.html">Store</a> · <a href="update.html">Update</a></nav></header>
+<main class="container">
+  <section><h2 class="small">Available Products</h2></section>
+  <div class="store-grid" id="productGrid"></div>
+</main>
+
+<button id="cartBtn">🛒 Cart (<span id="cartCount">0</span>)</button>
+
+<!-- modal -->
+<div id="cartModal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div id="cartContent">
+      <h3>Cart</h3>
+      <div id="cartItems"></div>
+      <div style="margin-top:10px"><strong>Total: ₹<span id="cartTotal">0</span> — <span id="cartZenTotal">0</span> Zen</strong></div>
+      <div style="margin-top:12px" class="row">
+        <button id="checkoutBtn" class="btn">Proceed to Checkout</button>
+        <button id="clearCartBtn" class="btn" style="background:#333;color:#fff">Clear Cart</button>
+        <button id="closeCart" class="btn" style="background:transparent;border:1px solid #666;color:#ddd">Close</button>
+      </div>
+    </div>
+
+    <div id="checkoutSection" style="display:none; margin-top:12px">
+      <h3>Checkout</h3>
+      <form id="checkoutForm">
+        <div class="row">
+          <div class="col"><label>Name</label><input id="buyerName" required type="text" placeholder="Your name"/></div>
+          <div class="col"><label>Email (for delivery)</label><input id="buyerEmail" required type="email" placeholder="you@example.com"/></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Pay with</label>
+          <select id="payChoice">
+            <option value="upi">UPI (₹)</option>
+            <option value="zen">Zen Balance</option>
+          </select>
+        </div>
+
+        <div id="zenArea" style="margin-top:12px;display:none">
+          <label>Zen balance: <strong id="zenBalance">0</strong></label>
+          <div style="margin-top:8px"><input id="redeemCode" placeholder="Enter Zen code (ex: ZEN3)"/><button id="redeemBtn" type="button" class="btn">Redeem</button></div>
+          <div class="small" style="margin-top:8px">Use Zen to buy items. 1 Zen = ₹1 equivalent. You can top-up with gift codes.</div>
+        </div>
+
+        <div id="paymentInstructions" style="margin-top:12px"></div>
+
+        <div style="margin-top:12px">
+          <label>Payment proof (TXN ID or screenshot link)</label>
+          <input id="paymentProof" placeholder="Optional — TXN ID or link"/>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" type="submit">Place Order (Save)</button>
+          <button type="button" id="backToCart" class="btn" style="background:#333;color:#fff">Back</button>
+          <button id="exportOrders" type="button" class="export-btn" title="Download orders CSV">Export Orders (CSV)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer style="margin-top:30px">Made by Kalr — UPI: <strong>8235857980@omni</strong></footer>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="assets/js/store_full.js"></script>
+</body></html>
